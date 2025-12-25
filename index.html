@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board of Education – Examination Results</title>
+
+<style>
+body {
+    font-family: "Times New Roman", serif;
+    background: #f2f2f2;
+}
+
+.box {
+    max-width: 460px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #003366;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    font-size: 16px;
+    background: #003366;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+}
+
+/* MARKS MEMO */
+.memo {
+    border: 2px solid #000;
+    padding: 22px;
+    font-size: 14px;
+    text-align: left;
+    margin-bottom: 40px;
+    page-break-inside: avoid;
+}
+
+/* BOARD HEADING */
+.board-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.memo-subtitle {
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.memo hr {
+    border: 0.6px solid #000;
+}
+
+/* LARGE MARKS */
+.marks {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 12px;
+    color: gray;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Board of Education</h2>
+<p>Examination Result Portal</p>
+
+<input type="text" id="hall" placeholder="Enter Hall Ticket Number">
+<input type="text" id="mobile" placeholder="Enter Registered Mobile Number">
+
+<button onclick="showResult()">View Result</button>
+
+<div id="result"></div>
+
+<button id="downloadBtn" onclick="downloadMemo()" style="display:none;">
+Download Marks Memo (PDF)
+</button>
+
+<div class="footer">
+© Board of Education | Official Result
+</div>
+</div>
+
+<!-- PDF Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<!-- QR Code Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+function generateSecretCode(hall) {
+    return "SEC-" + hall + "-" + Math.floor(100000 + Math.random() * 900000);
+}
+
+function showResult() {
+    var hall = document.getElementById("hall").value.toUpperCase();
+    var mobile = document.getElementById("mobile").value;
+    var r = document.getElementById("result");
+
+    var data = {
+        "DI0002": {name:"KOTTE DINESH VENKATA SAI", mobile:"8897021162", theory:17, viva:6},
+        "CH0003": {name:"KOTTE CHARANYA", mobile:"8897021162", theory:11, viva:7},
+        "HA0004": {name:"PUTTANEEDI HARSHITHA", mobile:"8519875568", theory:11, viva:7},
+        "JA0005": {name:"VALISETTY J
